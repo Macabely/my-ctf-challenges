@@ -10,4 +10,4 @@ This repository contains the CTF challenges I have created or helped develop for
 | [Mouse In The House](PwnSecCTF-2026/mouse-in-the-house)     | web     |    ★★★☆☆   | prism, timing oracle   |
 | [Readonce](PwnSecCTF-2026/readonce)     | web     |    ★★★★☆   | null initiator, iframe |
 | [Readtwice](PwnSecCTF-2026/readtwice) | web       |    ★★★★☆   | null initiator, DPU  |
-| [Ibrahim's tea](PwnSecCTF-2026/Ibrahim's%20tea) | web       |    ★★★★☆   | null initiator, DPU  |
+| [Ibrahim's tea](PwnSecCTF-2026/Ibrahim's%20tea) | web       |    ★★★★★   | Iframes, Session history, Policy container  |
