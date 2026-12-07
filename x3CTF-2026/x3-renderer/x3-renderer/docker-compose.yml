@@ -1,0 +1,21 @@
+name: x3-renderer
+
+services:
+  challenge:
+    image: x3-renderer-challenge:latest
+    build:
+      context: ./challenge
+    ports:
+      - "8000:80"
+
+  bot:
+    image: x3-renderer-bot:latest
+    build:
+      context: ./bot
+    environment:
+      - FLAG=x3c{fake_flag}
+      - CHALLENGE_URL=http://challenge/
+    ports:
+      - "3000:3000"
+    depends_on:
+      - challenge

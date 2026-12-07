@@ -1,0 +1,59 @@
+name: x3-shop
+
+services:
+  web:
+    image: x3-shop-web:latest
+    build: ./web
+    environment:
+      DOMAIN: "x3.net"
+      FLAG: "x3c{fake_flag}"
+      ADMIN_PASSWORD: "local-admin-password"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certs:/certs
+    networks:
+      lab:
+        ipv4_address: 172.31.71.10
+
+  bot:
+    image: x3-shop-bot:latest
+    build: ./bot
+    environment:
+      DOMAIN: "x3.net"
+      ADMIN_PASSWORD: "local-admin-password"
+    ports:
+      - "3001:3000"
+    volumes:
+      - certs:/certs:ro
+    dns:
+      - 172.31.71.30
+    extra_hosts:
+      - "x3.net:172.31.71.10"
+    depends_on:
+      - web
+      - dns
+    networks:
+      - lab
+
+  dns:
+    image: x3-shop-dns:latest
+    build: ./dns
+    environment:
+      DNS_PORT: "53"
+      STATIC_RECORDS: "cdn.x3.net=172.31.71.10"
+    ports:
+      - "${DNS_PUBLIC_PORT:-1053}:53/udp"
+    networks:
+      lab:
+        ipv4_address: 172.31.71.30
+
+volumes:
+  certs:
+
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 172.31.71.0/24

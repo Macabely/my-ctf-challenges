@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>x3 Renderer</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <h1>x3 Renderer</h1>
+        <p>Write Markdown or inline HTML and preview the rendered result.</p>
+      </header>
+
+      <div class="workspace">
+        <section class="panel" aria-labelledby="editor-heading">
+          <div class="panel-heading">
+            <h2 id="editor-heading">Markdown</h2>
+            <output id="character-count" for="markdown-input">0 / 60</output>
+          </div>
+          <label class="visually-hidden" for="markdown-input">Markdown source</label>
+          <textarea
+            id="markdown-input"
+            name="markdown"
+            maxlength="60"
+            aria-describedby="limit-message render-status"
+            spellcheck="false"
+            autocapitalize="none"
+          ></textarea>
+          <p id="limit-message" class="hint">60 characters</p>
+          <p id="render-status" class="status" role="status"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="preview-heading">
+          <div class="panel-heading">
+            <h2 id="preview-heading">Preview</h2>
+          </div>
+          <article id="preview" class="preview"></article>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+
